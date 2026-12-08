@@ -3,7 +3,6 @@ name: Deploy DentalCare to GitHub Pages
 on:
   push:
     branches:
-      - main
       - page-transitions
 
   workflow_dispatch:
@@ -50,7 +49,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     runs-on: ubuntu-latest
-
     needs: build
 
     steps:
