@@ -1,9 +1,8 @@
-import {
-  CheckCircle2,
-} from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { MdCleanHands } from "react-icons/md";
 import { TbHeartHandshake } from "react-icons/tb";
 import { GoChecklist } from "react-icons/go";
+import { revealLeft, revealRight, revealUp } from "../../lib/reveal";
 
 const values = [
   {
@@ -19,7 +18,7 @@ const values = [
       "Your comfort, questions, and priorities remain central throughout your care.",
   },
   {
-    icon: MdCleanHands ,
+    icon: MdCleanHands,
     title: "Modern clinical care",
     description:
       "We combine contemporary techniques with a clean and comfortable environment.",
@@ -30,22 +29,25 @@ function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-28 border-t border-clinic-navy/5 bg-white py-20 lg:py-28 intersect-once intersect:motion-preset-slide-up"
+      className="scroll-mt-28 border-t border-clinic-navy/5 bg-white py-20 lg:py-28"
     >
-      <div className="section-container">
+      <div className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            <div className="intersect:motion-preset-slide-right overflow-hidden rounded-4xl bg-clinic-navy p-2 shadow-[0_25px_70px_rgba(11,31,58,0.12)]">
+            <div
+              className={`${revealRight} overflow-hidden rounded-4xl bg-clinic-navy p-2 shadow-[0_25px_70px_rgba(11,31,58,0.12)]`}
+            >
               <img
                 src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=1100&q=85"
                 alt="Dentist providing patient care"
                 loading="lazy"
                 className="h-156 w-full rounded-[1.6rem] object-cover sm:h-[44.2rem]"
-                
               />
             </div>
 
-            <div className="intersect:motion-preset-slide-right absolute -bottom-5 right-4 rounded-2xl border border-clinic-navy/10 bg-white p-5 shadow-xl sm:right-8">
+            <div
+              className={`${revealUp} absolute -bottom-5 right-4 rounded-2xl border border-clinic-navy/10 bg-white p-5 shadow-xl sm:right-8`}
+            >
               <p className="font-display text-3xl font-extrabold text-clinic-navy">
                 20+
               </p>
@@ -56,10 +58,10 @@ function About() {
             </div>
           </div>
 
-          <div className="intersect:motion-preset-slide-left motion-duration-1500">
-            <div className=" inline-flex items-center gap-2 rounded-full border  border-clinic-navy/10  bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em]  text-clinic-marine shadow-sm backdrop-blur motion-preset-fade">
+          <div className={revealLeft}>
+            <div className="inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm">
               <span className="h-2 w-2 rounded-full bg-clinic-marine" />
-               Why DentalCare
+              Why DentalCare
             </div>
 
             <h2 className="mt-4 max-w-xl font-display text-3xl font-extrabold tracking-tight text-clinic-navy sm:text-4xl lg:text-5xl">
@@ -67,10 +69,9 @@ function About() {
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-clinic-text/65">
-              Dental treatment should not feel confusing or rushed. Our
-              approach is built around listening carefully, explaining your
-              options, and providing appropriate care in a calm clinical
-              setting.
+              Dental treatment should not feel confusing or rushed. Our approach
+              is built around listening carefully, explaining your options, and
+              providing appropriate care in a calm clinical setting.
             </p>
 
             <div className="mt-8 space-y-5">

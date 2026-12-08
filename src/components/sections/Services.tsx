@@ -10,10 +10,10 @@ function Services() {
       id="services"
       className="scroll-mt-28 bg-clinic-navy py-20 text-clinic-cream-deep lg:py-28"
     >
-      <div className="section-container">
+      <div className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="motion-preset-fade inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm backdrop-blur">
+            <p className="inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm">
               <MdMedicalServices size={15} />
               Our Services
             </p>
@@ -31,7 +31,7 @@ function Services() {
 
           <Link
             to="/services"
-            className="group btn w-fit rounded-full border border-white/15 bg-white/10 text-clinic-cream shadow-none backdrop-blur transition-all duration-300 hover:border-white hover:bg-white hover:text-clinic-navy"
+            className="group btn w-fit rounded-full border border-white/15 bg-white/10 text-clinic-cream shadow-none transition duration-300 hover:border-white hover:bg-white hover:text-clinic-navy"
           >
             View All Services
             <ArrowRight
@@ -42,11 +42,10 @@ function Services() {
         </div>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.slice(0,6).map((service) => (
+          {services.slice(0, 6).map((service) => (
             <ServiceCard key={service.id} service={service} />
           ))}
         </div>
-
       </div>
     </section>
   );

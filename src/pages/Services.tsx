@@ -1,15 +1,11 @@
-import {
-  ArrowRight,
-  CheckCircle2,
-  Clock3,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, ShieldCheck } from "lucide-react";
 import { MdMedicalServices } from "react-icons/md";
 import { Link } from "react-router-dom";
 import Footer from "../components/layout/Footer";
 import Navbar from "../components/layout/Navbar";
 import ServiceCard from "../components/ui/cards/ServiceCard";
 import { services } from "../data/services";
+import { revealRight, revealUp } from "../lib/reveal";
 
 function Services() {
   return (
@@ -17,24 +13,22 @@ function Services() {
       <Navbar />
 
       <main>
-
-        
         <section
           id="services"
           className="scroll-mt-28 bg-clinic-navy py-20 text-clinic-cream-deep lg:py-28"
         >
-          <div className="section-container p-5">
+          <div className="mx-auto max-w-336 px-4 py-5 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl intersect:motion-preset-slide-right">
-                <p className="motion-preset-fade inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm backdrop-blur">
+              <div className={`${revealRight} max-w-2xl`}>
+                <p className="inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm">
                   <MdMedicalServices size={15} />
                   Our Services
                 </p>
-    
+
                 <h2 className="mt-7 font-display text-5xl font-extrabold tracking-tight text-clinic-cream-deep sm:text-4xl lg:text-7xl">
                   Complete dental care, thoughtfully delivered.
                 </h2>
-    
+
                 <p className="mt-7 max-w-xl leading-8 text-clinic-cream/60">
                   From everyday preventive care to restorative and cosmetic
                   treatments, our services are designed around your individual
@@ -42,20 +36,21 @@ function Services() {
                 </p>
               </div>
             </div>
-    
+
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}
             </div>
-    
           </div>
         </section>
 
         {/* Approach */}
-        <section className="bg-clinic-navy py-20  text-clinic-cream-deep lg:py-24">
-          <div className="section-container">
-            <div className="grid intersect:motion-preset-slide-up gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:items-center">
+        <section className="bg-clinic-navy py-20 text-clinic-cream-deep lg:py-24">
+          <div className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8">
+            <div
+              className={`${revealUp} grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:items-center`}
+            >
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-clinic-accent">
                   Our Approach
@@ -65,7 +60,7 @@ function Services() {
                   Care that starts with understanding.
                 </h2>
 
-                <p className="mt-5 max-w-xl leading-8 text-shadow-clinic-cream-deep/65">
+                <p className="mt-5 max-w-xl leading-8 text-clinic-cream-deep/65">
                   We believe good dental care starts with understanding your
                   concerns. Our team takes the time to explain your options and
                   create a treatment plan suited to your needs.
@@ -73,7 +68,7 @@ function Services() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                   <CheckCircle2
                     size={23}
                     className="text-clinic-accent"
@@ -89,7 +84,7 @@ function Services() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                   <ShieldCheck
                     size={23}
                     className="text-clinic-accent"
@@ -105,7 +100,7 @@ function Services() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+                <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
                   <Clock3
                     size={23}
                     className="text-clinic-accent"
@@ -125,9 +120,8 @@ function Services() {
           </div>
         </section>
 
-
         <section className="bg-clinic-surface py-20 sm:py-24">
-          <div className="section-container">
+          <div className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8">
             <div className="relative overflow-hidden rounded-4xl bg-clinic-surface px-6 py-12 ring-1 ring-clinic-border sm:px-10 lg:px-16">
               <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-clinic-accent/10 blur-3xl" />
 
@@ -149,7 +143,7 @@ function Services() {
 
                 <Link
                   to="/appointment"
-                  className="group btn h-12 rounded-xl border-0 bg-clinic-navy px-7 text-clinic-cream-deep shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-clinic-secondary"
+                  className="group btn h-12 rounded-xl border-0 bg-clinic-navy px-7 text-clinic-cream-deep shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-clinic-secondary"
                 >
                   Book Appointment
                   <ArrowRight

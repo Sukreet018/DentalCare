@@ -1,8 +1,9 @@
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  base: "/DentalCare/",
+  // CI sets BASE_PATH to "/<repo-name>/"; the default matches the current repo.
+  base: process.env.BASE_PATH ?? "/DentalCare/",
   plugins: [react(), tailwindcss()],
 });

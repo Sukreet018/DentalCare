@@ -1,16 +1,14 @@
-import {
-  ArrowRight,
-  Clock3,
-  Mail,
-  MapPin,
-  Phone,
-} from "lucide-react";
+import { ArrowRight, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
 function ContactCTA() {
   return (
-    <section id="contact" className="scroll-mt-28 bg-clinic-surface py-20 lg:py-28">
-        <div className=" section-container overflow-hidden  rounded-4xl bg-clinic-navy shadow-[0_25px_70px_rgba(11,31,58,0.18)]">
+    <section
+      id="contact"
+      className="scroll-mt-28 bg-clinic-surface py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-4xl bg-clinic-navy shadow-[0_25px_70px_rgba(11,31,58,0.18)]">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
             <div className="p-8 sm:p-10 lg:p-14">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-clinic-cream/50">
@@ -46,24 +44,21 @@ function ContactCTA() {
 
             <div className="border-t border-white/10 bg-white/5 p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
               <div className="space-y-7">
-                <a href="tel:+919876543210" 
-                  className="flex gap-4 text-white"
-                >
+                <a href="tel:+919876543210" className="flex gap-4 text-white">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
                     <Phone size={18} />
                   </span>
 
                   <span>
-                    <span className="block text-xs text-white/45">
-                      Call us
-                    </span>
+                    <span className="block text-xs text-white/45">Call us</span>
                     <span className="mt-1 block font-display font-bold">
-                      +91 98765 43210
+                      +91 62894 30974
                     </span>
                   </span>
                 </a>
 
-                <a  href="mailto:hello@TarVance.studio"
+                <a
+                  href="mailto:sukreetbiswas@gmail.com"
                   className="flex gap-4 text-white"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10">
@@ -71,11 +66,9 @@ function ContactCTA() {
                   </span>
 
                   <span>
-                    <span className="block text-xs text-white/45">
-                      Email
-                    </span>
+                    <span className="block text-xs text-white/45">Email</span>
                     <span className="mt-1 block font-display font-bold">
-                      hello@TarVance.studio
+                      sukreetbiswas@gmail.com
                     </span>
                   </span>
                 </a>
@@ -86,9 +79,7 @@ function ContactCTA() {
                   </span>
 
                   <span>
-                    <span className="block text-xs text-white/45">
-                      Visit
-                    </span>
+                    <span className="block text-xs text-white/45">Visit</span>
                     <span className="mt-1 block font-display font-bold">
                       35 Street
                     </span>
@@ -119,7 +110,7 @@ function ContactCTA() {
             </div>
           </div>
         </div>
-      
+      </div>
     </section>
   );
 }

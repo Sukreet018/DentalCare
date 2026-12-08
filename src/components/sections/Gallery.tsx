@@ -1,20 +1,19 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GrGallery } from "react-icons/gr";
 import { galleryImages } from "../../data/images";
+import { revealUp } from "../../lib/reveal";
 
 function Gallery() {
   return (
     <section
       id="gallery"
-      className="scroll-mt-28 overflow-hidden bg-clinic-cream py-20 lg:py-28  intersect:motion-preset-slide-up motion-duration-1500"
+      className="scroll-mt-28 overflow-hidden bg-clinic-cream py-20 lg:py-28"
     >
-      <div className="section-container">
+      <div className={`${revealUp} mx-auto max-w-336 px-4 sm:px-6 lg:px-8`}>
         <div className="max-w-2xl">
-          <p className=" inline-flex items-center gap-2 rounded-full border  border-clinic-navy/10  bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em]  text-clinic-marine shadow-sm backdrop-blur motion-preset-fade">
-            <GrGallery size={15} />Clinic gallery
+          <p className="inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm">
+            <GrGallery size={15} />
+            Clinic gallery
           </p>
 
           <h2 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-clinic-navy sm:text-4xl lg:text-5xl">
@@ -58,7 +57,6 @@ function Gallery() {
                         Dentiva Dental Care
                       </p>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -78,7 +76,7 @@ function Gallery() {
                 behavior: "smooth",
               });
             }}
-            className="btn btn-circle absolute left-2 top-1/2 z-10 hidden -translate-y-1/2 border border-clinic-navy/10 bg-white/90 text-clinic-navy shadow-xl backdrop-blur sm:flex"
+            className="btn btn-circle absolute left-2 top-1/2 z-10 hidden -translate-y-1/2 border border-clinic-navy/10 bg-white/90 text-clinic-navy shadow-xl sm:flex"
           >
             <ChevronLeft size={19} />
           </button>
@@ -96,7 +94,7 @@ function Gallery() {
                 behavior: "smooth",
               });
             }}
-            className="btn btn-circle absolute right-2 top-1/2 z-10 hidden -translate-y-1/2 border border-clinic-navy/10 bg-white/90 text-clinic-navy shadow-xl backdrop-blur sm:flex"
+            className="btn btn-circle absolute right-2 top-1/2 z-10 hidden -translate-y-1/2 border border-clinic-navy/10 bg-white/90 text-clinic-navy shadow-xl sm:flex"
           >
             <ChevronRight size={19} />
           </button>

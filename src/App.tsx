@@ -1,13 +1,13 @@
 import { BrowserRouter } from "react-router-dom";
-import ObserverProvider from "./ObserverProvider";
+import PageTransition from "./components/PageTransition";
 import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
-    <BrowserRouter basename="/DentalCare">
-      <ObserverProvider>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+      <PageTransition>
         <AppRoutes />
-      </ObserverProvider>
+      </PageTransition>
     </BrowserRouter>
   );
 }

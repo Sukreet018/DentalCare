@@ -1,6 +1,7 @@
 import { CalendarDays, Menu, Phone, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { usePageTransition } from "../../lib/pageTransition";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -16,6 +17,7 @@ function Navbar() {
 
   const location = useLocation();
   const navigate = useNavigate();
+  const go = usePageTransition();
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -45,11 +47,7 @@ function Navbar() {
       return;
     }
 
-    navigate("/", {
-      state: {
-        scrollTo: sectionId,
-      },
-    });
+    go("/", { scrollTo: sectionId });
   };
 
   useEffect(() => {
@@ -83,7 +81,7 @@ function Navbar() {
                 className="flex items-center gap-2"
               >
                 <span className="font-display text-lg font-extrabold tracking-tight text-clinic-navy sm:text-xl">
-                  Dental<a className="text-amber-500">Care</a>
+                  Dental<span className="text-amber-500">Care</span>
                 </span>
               </Link>
             </div>
@@ -98,7 +96,7 @@ function Navbar() {
                       onClick={(event) =>
                         handleSectionNavigation(event, item.href)
                       }
-                      className="rounded-full px-4 py-2 text-sm font-bold text-clinic-text/95 transition-all duration-300 hover:bg-clinic-navy hover:text-clinic-cream"
+                      className="rounded-full px-4 py-2 text-sm font-bold text-clinic-text/95 transition duration-300 hover:bg-clinic-navy hover:text-clinic-cream"
                     >
                       {item.label}
                     </a>
@@ -107,7 +105,7 @@ function Navbar() {
                       key={item.href}
                       to={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-full px-4 py-2 text-sm font-bold text-clinic-text/95 transition-all duration-300 hover:bg-clinic-navy hover:text-clinic-cream"
+                      className="rounded-full px-4 py-2 text-sm font-bold text-clinic-text/95 transition duration-300 hover:bg-clinic-navy hover:text-clinic-cream"
                     >
                       {item.label}
                     </Link>
@@ -119,7 +117,7 @@ function Navbar() {
             <div className="navbar-end hidden gap-2 lg:flex">
               <Link
                 to="/appointment"
-                className="btn rounded-full border-none bg-clinic-navy px-5 text-clinic-cream shadow-none transition-all duration-300 hover:bg-clinic-marine hover:shadow-lg"
+                className="btn rounded-full border-none bg-clinic-navy px-5 text-clinic-cream shadow-none transition duration-300 hover:bg-clinic-marine hover:shadow-lg"
               >
                 <CalendarDays size={16} />
                 Book Appointment
@@ -146,7 +144,7 @@ function Navbar() {
             type="button"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
-            className="absolute inset-0 bg-clinic-navy/30 backdrop-blur-sm"
+            className="absolute inset-0 bg-clinic-navy/40"
           />
 
           <aside className="absolute right-0 top-0 h-full w-[min(88vw,24rem)] bg-clinic-navy p-6 text-clinic-cream shadow-2xl motion-preset-slide-left">
@@ -157,7 +155,7 @@ function Navbar() {
                 className="flex items-center gap-2"
               >
                 <span className="font-display text-xl font-extrabold">
-                  Dental<a className="text-amber-500">Care</a>
+                  Dental<span className="text-amber-500">Care</span>
                 </span>
               </Link>
 
@@ -203,7 +201,7 @@ function Navbar() {
                 className="flex items-center gap-3 text-sm text-clinic-cream/75"
               >
                 <Phone size={17} />
-                +91 98765 43210
+                +91 62894 30974
               </a>
 
               <div>

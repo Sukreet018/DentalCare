@@ -7,7 +7,7 @@ type DoctorCardProps = {
 
 function DoctorCard({ doctor }: DoctorCardProps) {
   return (
-    <article className="card group overflow-hidden border border-clinic-navy/8 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(11,31,58,0.12)]">
+    <article className="card group overflow-hidden border border-clinic-navy/8 bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_rgba(11,31,58,0.12)]">
       <figure className="relative aspect-[4/4.3] overflow-hidden">
         <img
           src={doctor.image}
@@ -19,7 +19,7 @@ function DoctorCard({ doctor }: DoctorCardProps) {
         <div className="absolute inset-0 bg-linear-to-t from-clinic-navy/55 via-transparent to-transparent opacity-80" />
 
         <div className="absolute bottom-4 left-4">
-          <span className="badge border-none bg-white/90 text-clinic-navy backdrop-blur">
+          <span className="badge border-none bg-white/90 text-clinic-navy">
             {doctor.experience}
           </span>
         </div>
@@ -36,7 +36,6 @@ function DoctorCard({ doctor }: DoctorCardProps) {
               {doctor.specialty}
             </p>
           </div>
-
         </div>
 
         <div className="mt-3 flex items-center gap-2 text-xs font-medium text-clinic-muted">

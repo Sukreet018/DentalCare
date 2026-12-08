@@ -6,7 +6,7 @@ import {
   Phone,
   UserRound,
 } from "lucide-react";
-import {type SubmitEvent } from "react";
+import { type SubmitEvent } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/layout/Footer";
 import Navbar from "../components/layout/Navbar";
@@ -25,10 +25,11 @@ function Appointment() {
       <Navbar />
 
       <main className="pt-32 sm:pt-36">
-        <section className="section-container pb-20 lg:pb-28">
+        <section className="mx-auto max-w-336 px-4 sm:px-6 lg:px-8 pb-20 lg:pb-28">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full border  border-clinic-navy/10  bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em]  text-clinic-marine shadow-sm backdrop-blur motion-preset-fade">
+            className="inline-flex items-center gap-2 rounded-full border border-clinic-navy/10 bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-clinic-marine shadow-sm motion-preset-fade motion-delay-500"
+          >
             <ArrowLeft size={16} />
             Back to home
           </Link>
@@ -44,12 +45,12 @@ function Appointment() {
               </h1>
 
               <p className="mt-6 leading-8 text-clinic-text/60">
-                Send us your preferred date and time. Our team will contact
-                you to confirm availability and your appointment.
+                Send us your preferred date and time. Our team will contact you
+                to confirm availability and your appointment.
               </p>
 
               <div className="mt-10 space-y-4">
-                <div className="flex gap-4 motion-preset-slide-right rounded-2xl border border-clinic-navy/8 bg-white p-5">
+                <div className="flex gap-4 motion-preset-slide-right motion-duration-700 motion-delay-500 rounded-2xl border border-clinic-navy/8 bg-white p-5">
                   <CalendarDays className="mt-0.5 shrink-0 text-clinic-marine" />
 
                   <div>
@@ -63,7 +64,7 @@ function Appointment() {
                   </div>
                 </div>
 
-                <div className="motion-preset-slide-right flex gap-4 rounded-2xl border border-clinic-navy/8 bg-white p-5">
+                <div className="motion-preset-slide-right motion-duration-700 motion-delay-500 flex gap-4 rounded-2xl border border-clinic-navy/8 bg-white p-5">
                   <Clock3 className="mt-0.5 shrink-0 text-clinic-marine" />
 
                   <div>
@@ -77,7 +78,7 @@ function Appointment() {
                   </div>
                 </div>
 
-                <div className="flex gap-4 motion-preset-slide-right rounded-2xl border border-clinic-navy/8 bg-white p-5">
+                <div className="flex gap-4 motion-preset-slide-right motion-duration-700 motion-delay-500 rounded-2xl border border-clinic-navy/8 bg-white p-5">
                   <Phone className="mt-0.5 shrink-0 text-clinic-marine" />
 
                   <div>
@@ -85,19 +86,18 @@ function Appointment() {
                       Prefer to call?
                     </p>
 
-                    <a 
-                      href="tel:+919876543210" 
+                    <a
+                      href="tel:+919876543210"
                       className="mt-1 block text-sm font-semibold text-clinic-marine"
                     >
-                      +91 98765 43210
+                      +91 62894 30974
                     </a>
-                    
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="motion-preset-slide-left card border border-clinic-navy/8 bg-white shadow-[0_20px_60px_rgba(11,31,58,0.08)]">
+            <div className="motion-preset-slide-left motion-duration-700 motion-delay-500 card border border-clinic-navy/8 bg-white shadow-[0_20px_60px_rgba(11,31,58,0.08)]">
               <div className="card-body p-6 sm:p-8 lg:p-10">
                 <div>
                   <h2 className="font-display text-2xl font-bold text-clinic-navy">
@@ -109,10 +109,7 @@ function Appointment() {
                   </p>
                 </div>
 
-                <form
-                  onSubmit={handleSubmit}
-                  className="mt-7 space-y-5"
-                >
+                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="form-control">
                       <span className="label">
@@ -142,7 +139,7 @@ function Appointment() {
                         name="phone"
                         type="tel"
                         placeholder="+91"
-                        className="input w-full border-clinic-navy/10  bg-gray-50 focus:border-clinic-marine focus:outline-none"
+                        className="input w-full border-clinic-navy/10 bg-gray-50 focus:border-clinic-marine focus:outline-none"
                       />
                     </label>
                   </div>
@@ -158,14 +155,14 @@ function Appointment() {
                       name="email"
                       type="email"
                       placeholder="you@example.com"
-                      className="input w-full border-clinic-navy/10  bg-gray-50 focus:border-clinic-marine focus:outline-none"
+                      className="input w-full border-clinic-navy/10 bg-gray-50 focus:border-clinic-marine focus:outline-none"
                     />
                   </label>
 
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="form-control">
                       <span className="label">
-                        <span className=" pt-3 pb-2 label-text font-semibold text-clinic-navy">
+                        <span className="pt-3 pb-2 label-text font-semibold text-clinic-navy">
                           Preferred date *
                         </span>
                       </span>
@@ -174,7 +171,7 @@ function Appointment() {
                         required
                         name="date"
                         type="date"
-                        className="input w-full border-clinic-navy/10  bg-gray-50 focus:border-clinic-marine focus:outline-none"
+                        className="input w-full border-clinic-navy/10 bg-gray-50 focus:border-clinic-marine focus:outline-none"
                       />
                     </label>
 
@@ -189,7 +186,7 @@ function Appointment() {
                         required
                         name="time"
                         defaultValue=""
-                        className="select w-full border-clinic-navy/10  bg-gray-50 focus:border-clinic-marine focus:outline-none"
+                        className="select w-full border-clinic-navy/10 bg-gray-50 focus:border-clinic-marine focus:outline-none"
                       >
                         <option value="" disabled>
                           Select time
@@ -218,29 +215,17 @@ function Appointment() {
                       required
                       name="reason"
                       defaultValue=""
-                      className="select w-full border-clinic-navy/10  bg-gray-50 focus:border-clinic-marine focus:outline-none"
+                      className="select w-full border-clinic-navy/10 bg-gray-50 focus:border-clinic-marine focus:outline-none"
                     >
                       <option value="" disabled>
                         Select a service
                       </option>
-                      <option value="checkup">
-                        General check-up
-                      </option>
-                      <option value="cleaning">
-                        Cleaning
-                      </option>
-                      <option value="cosmetic">
-                        Cosmetic dentistry
-                      </option>
-                      <option value="implant">
-                        Dental implant
-                      </option>
-                      <option value="orthodontics">
-                        Orthodontics
-                      </option>
-                      <option value="other">
-                        Other
-                      </option>
+                      <option value="checkup">General check-up</option>
+                      <option value="cleaning">Cleaning</option>
+                      <option value="cosmetic">Cosmetic dentistry</option>
+                      <option value="implant">Dental implant</option>
+                      <option value="orthodontics">Orthodontics</option>
+                      <option value="other">Other</option>
                     </select>
                   </label>
 
@@ -255,7 +240,7 @@ function Appointment() {
                       name="message"
                       rows={4}
                       placeholder="Anything we should know before your visit?"
-                      className="textarea w-full resize-none border-clinic-navy/10  bg-gray-50 leading-7 focus:border-clinic-marine focus:outline-none"
+                      className="textarea w-full resize-none border-clinic-navy/10 bg-gray-50 leading-7 focus:border-clinic-marine focus:outline-none"
                     />
                   </label>
 
